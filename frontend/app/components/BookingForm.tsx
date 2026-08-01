@@ -4,8 +4,8 @@ import { authFetch } from "./profileStorage";
 import { API_URL } from "@/app/config";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState, useEffect } from "react";
 import { showToast } from "./Toast";
 
 type BookingState = {
@@ -32,6 +32,7 @@ type Tailor = {
 
 export default function BookingForm({ readOnly = false }: { readOnly?: boolean }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [booking, setBooking] = useState<BookingState>({
     pickup: "",
     dropoff: "",
@@ -46,6 +47,67 @@ export default function BookingForm({ readOnly = false }: { readOnly?: boolean }
 
   const [pickupCoords, setPickupCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [dropoffCoords, setDropoffCoords] = useState<{ lat: number; lon: number } | null>(null);
+
+  const [reorderClothDetails, setReorderClothDetails] = useState<{
+    tailorApplicationId: number | null;
+    clothCategory: string;
+    material: string;
+    clothQuantity: number;
+    approxPrice: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const reorderId = searchParams.get("reorder");
+    if (!reorderId) return;
+
+    async function loadOldBooking() {
+      try {
+        const response = await authFetch(`${API_URL}/api/bookings/${reorderId}`);
+        if (!response.ok) return;
+
+        const data = await response.json();
+        const oldBooking = data.booking;
+        if (!oldBooking) return;
+
+        // Prefill locations
+        setBooking((current) => ({
+          ...current,
+          pickup: oldBooking.pickupLocation || "",
+          dropoff: oldBooking.dropoffLocation || "",
+        }));
+
+        // Geocode addresses immediately
+        if (oldBooking.pickupLocation) {
+          geocodeAddress(oldBooking.pickupLocation).then((coords) => {
+            if (coords) setPickupCoords({ lat: coords.lat, lon: coords.lon });
+          });
+        }
+        if (oldBooking.dropoffLocation) {
+          geocodeAddress(oldBooking.dropoffLocation).then((coords) => {
+            if (coords) setDropoffCoords({ lat: coords.lat, lon: coords.lon });
+          });
+        }
+
+        // Save reorder cloth details
+        setReorderClothDetails({
+          tailorApplicationId: oldBooking.tailorApplicationId ? Number(oldBooking.tailorApplicationId) : null,
+          clothCategory: oldBooking.clothCategory || "",
+          material: oldBooking.material || "",
+          clothQuantity: oldBooking.clothQuantity ? Number(oldBooking.clothQuantity) : 1,
+          approxPrice: oldBooking.approxPrice ? Number(oldBooking.approxPrice) : 0,
+        });
+
+        showToast(
+          "Pickup & drop-off filled from your last order — just pick a new date and time",
+          "success"
+        );
+      } catch (err) {
+        console.error("Failed to load old booking for reorder:", err);
+      }
+    }
+
+    loadOldBooking();
+  }, [searchParams]);
 
   const geocodeAddress = async (address: string) => {
     if (!address || address.trim().length < 3) return null;
@@ -300,7 +362,15 @@ export default function BookingForm({ readOnly = false }: { readOnly?: boolean }
       return;
     }
 
-    router.push(`/booking/${currentBookingId}/details?tailorId=${tailor.id}`);
+    if (reorderClothDetails) {
+      router.push(
+        `/booking/${currentBookingId}/details?tailorId=${tailor.id}&reorderCloth=${encodeURIComponent(
+          JSON.stringify(reorderClothDetails)
+        )}`
+      );
+    } else {
+      router.push(`/booking/${currentBookingId}/details?tailorId=${tailor.id}`);
+    }
   }
 
   return (
@@ -362,13 +432,17 @@ export default function BookingForm({ readOnly = false }: { readOnly?: boolean }
 
           {tailors.length ? (
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {tailors.map((tailor) => (
-                <TailorCard
-                  key={tailor.id}
-                  tailor={tailor}
-                  onBook={handleBookTailor}
-                />
-              ))}
+              {tailors.map((tailor) => {
+                const isPrevious = reorderClothDetails && Number(tailor.id) === Number(reorderClothDetails.tailorApplicationId);
+                return (
+                  <TailorCard
+                    key={tailor.id}
+                    tailor={tailor}
+                    onBook={handleBookTailor}
+                    isPrevious={!!isPrevious}
+                  />
+                );
+              })}
             </div>
           ) : (
             <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-500 max-w-md mx-auto space-y-3">
@@ -386,9 +460,11 @@ export default function BookingForm({ readOnly = false }: { readOnly?: boolean }
 function TailorCard({
   tailor,
   onBook,
+  isPrevious = false,
 }: {
   tailor: Tailor;
   onBook: (tailor: Tailor) => void;
+  isPrevious?: boolean;
 }) {
   const exp = (tailor.experience || "").toLowerCase();
   const expBadgeStyles =
@@ -402,13 +478,22 @@ function TailorCard({
   const reviewCountVal = tailor.reviewCount !== undefined ? tailor.reviewCount : 0;
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+    <article className={`overflow-hidden rounded-2xl border bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group ${
+      isPrevious ? "border-[#c322f4] ring-4 ring-[#c322f4]/10" : "border-gray-200"
+    }`}>
       <div>
         <div className="relative h-48 bg-gray-50 overflow-hidden">
-          {/* Experience Badge */}
-          <span className={`absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-sm border z-10 backdrop-blur-[2px] ${expBadgeStyles}`}>
-            {tailor.experience || "Tailor"}
-          </span>
+          {/* Badges Container */}
+          <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 z-10">
+            <span className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-sm border backdrop-blur-[2px] ${expBadgeStyles}`}>
+              {tailor.experience || "Tailor"}
+            </span>
+            {isPrevious && (
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-sm border border-[#c322f4]/20 bg-[#c322f4] text-white">
+                ✨ Your previous tailor
+              </span>
+            )}
+          </div>
 
           {/* Image Overlay Rating Badge */}
           {ratingVal > 0 && (

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, Suspense } from "react";
 import BookingForm from "./components/BookingForm";
 import { getCurrentUserRole } from "./components/profileStorage";
 
@@ -331,7 +331,9 @@ export default function Home() {
       {/* Booking Form Section */}
       <div id="booking" className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-8 shadow-sm">
         {!isTailor ? (
-          <BookingForm readOnly />
+          <Suspense fallback={<div className="text-xs text-[#c322f4]/60 uppercase tracking-widest font-extrabold animate-pulse">Loading Booking Panel...</div>}>
+            <BookingForm readOnly />
+          </Suspense>
         ) : (
           <div className="p-4 text-center">
             <h2 className="text-2xl font-serif font-bold text-gray-900">Welcome Back Partner</h2>

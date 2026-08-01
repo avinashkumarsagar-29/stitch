@@ -2,6 +2,8 @@ const express = require("express");
 const User = require("../models/User");
 const Measurement = require("../models/Measurement");
 const JoinApplication = require("../models/JoinApplication");
+const Booking = require("../models/Booking");
+const Referral = require("../models/Referral");
 const { canAccessUser } = require("../middleware/auth");
 const { normalizePhoneNumber } = require("../utils/validators");
 const { uploadProfile, uploadProfileImage } = require("../cloudinary");
@@ -332,6 +334,45 @@ module.exports = (io) => {
       console.error("Update profile error:", error);
       return response.status(500).json({
         message: "Unable to update profile",
+        detail: error.message,
+      });
+    }
+  });
+
+  router.get("/:userId/referral-nudge-status", async (request, response) => {
+    try {
+      const userId = Number(request.params.userId);
+      if (!userId) {
+        return response.status(400).json({ message: "User ID is required" });
+      }
+
+      if (!canAccessUser(request, userId)) {
+        return response.status(403).json({ message: "You can only access your own referral status" });
+      }
+
+      const user = await User.findById(userId);
+      if (!user) {
+        return response.status(404).json({ message: "User not found" });
+      }
+
+      const completedOrders = await Booking.countDocuments({
+        userId,
+        status: {
+          $in: ['booked', 'picked-up', 'in-stitching', 'ready', 'out-for-delivery', 'delivered']
+        }
+      });
+
+      const wasReferred = await Referral.exists({ referredUserId: userId });
+
+      return response.json({
+        referralCode: user.referralCode,
+        completedOrders,
+        wasReferred: !!wasReferred
+      });
+    } catch (error) {
+      console.error("Get referral nudge status error:", error);
+      return response.status(500).json({
+        message: "Unable to load referral nudge status",
         detail: error.message,
       });
     }

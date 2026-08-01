@@ -6,6 +6,7 @@ import { showToast } from "./Toast";
 import { getCurrentUser, authFetch, getCurrentUserRole } from "./profileStorage";
 import { API_URL } from "@/app/config";
 import { useRouter } from "next/navigation";
+import ReferralNudgeBanner from "./ReferralNudgeBanner";
 
 type BookingRecord = {
   id: number;
@@ -169,6 +170,7 @@ export default function BookingHistory() {
         </div>
       ) : bookings.length ? (
         <div className="grid gap-5">
+          <ReferralNudgeBanner />
           {bookings.map((booking) => {
             const hasPrice = booking.approxPrice !== null && booking.approxPrice !== undefined;
             const hasDiscount = Number(booking.discountAmount || 0) > 0;
@@ -265,6 +267,15 @@ export default function BookingHistory() {
                         className="h-9 px-4 rounded-xl bg-gradient-to-r from-[#d779f4] to-[#c322f4] text-xs font-bold text-white shadow-md shadow-[#c322f4]/15 hover:shadow-lg transition-all cursor-pointer animate-pulse"
                       >
                         Pay Now
+                      </button>
+                    )}
+                    {booking.status.toLowerCase() === "delivered" && (
+                      <button
+                        type="button"
+                        onClick={() => router.push(`/booking?reorder=${booking.id}`)}
+                        className="h-9 px-4 rounded-xl border border-[#c322f4]/20 bg-white text-xs font-bold text-[#c322f4] hover:bg-purple-50/50 transition-all cursor-pointer shadow-sm"
+                      >
+                        🔄 Book Again
                       </button>
                     )}
                     {booking.status.toLowerCase() !== "pending-price" && booking.status.toLowerCase() !== "pending" && (

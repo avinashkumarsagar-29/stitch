@@ -164,6 +164,7 @@ export default function Sidebar({
   const profile = useSyncExternalStore(subscribe, getProfileSnapshot, () => emptyProfile);
 
   const [notificationCount, setNotificationCount] = useState(0);
+  const [lastDeliveredBookingId, setLastDeliveredBookingId] = useState<number | null>(null);
   const prevCountRef = useRef(0);
 
   // Framer Motion hover tracking
@@ -174,6 +175,7 @@ export default function Sidebar({
     if (!isLoggedIn) {
       setNotificationCount(0);
       prevCountRef.current = 0;
+      setLastDeliveredBookingId(null);
       return;
     }
 
@@ -330,11 +332,26 @@ export default function Sidebar({
           const response = await authFetch(`${apiUrl}/api/bookings?role=user`);
           const data = await response.json();
           if (response.ok && data.bookings) {
-            const matching = data.bookings.filter(
-              (b: any) => Number(b.userId) === Number(currentUser.id) && b.status === "pending-payment"
+            const userBookings = data.bookings.filter(
+              (b: any) => Number(b.userId) === Number(currentUser.id)
             );
-            const confirmed = data.bookings.filter(
-              (b: any) => Number(b.userId) === Number(currentUser.id) && b.status === "booked"
+
+            // Find the latest delivered booking
+            const deliveredBookings = userBookings.filter(
+              (b: any) => b.status?.toLowerCase() === "delivered"
+            );
+            if (deliveredBookings.length > 0) {
+              deliveredBookings.sort((a: any, b: any) => Number(b.id) - Number(a.id));
+              setLastDeliveredBookingId(Number(deliveredBookings[0].id));
+            } else {
+              setLastDeliveredBookingId(null);
+            }
+
+            const matching = userBookings.filter(
+              (b: any) => b.status === "pending-payment"
+            );
+            const confirmed = userBookings.filter(
+              (b: any) => b.status === "booked"
             );
             const newCount = matching.length + confirmed.length * 2 + businessCount;
             if (newCount > prevCountRef.current) {
@@ -357,13 +374,16 @@ export default function Sidebar({
   const isTailor = userRole === "tailor";
   const isAdmin = userRole === "admin";
   const homeHref = isAdmin ? "/admin" : isTailor ? "/dashboard" : isLoggedIn ? "/" : "/";
+  const userLinksWithReorder = lastDeliveredBookingId
+    ? [...userLinks, { label: "Book Again", href: `/booking?reorder=${lastDeliveredBookingId}`, icon: "🔄" }]
+    : userLinks;
   const filteredLinks = (
     isAdmin
       ? adminLinks
       : isTailor
         ? tailorLinks
         : isLoggedIn
-          ? userLinks
+          ? userLinksWithReorder
           : userLinks.filter((link) => link.label !== "Book Now" && link.label !== "Track Order" && link.label !== "Notifications")
   ).filter((link) => !isStandalone || link.href !== "/install");
   const profileImage = profile.image || placeholderProfileImage;
