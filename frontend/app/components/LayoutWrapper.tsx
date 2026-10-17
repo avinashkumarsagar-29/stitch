@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore, useEffect, useRef } from "react";
 import Sidebar from "./Sidebar";
 import Link from "next/link";
 import ThemeSelector from "./ThemeSelector";
+import { Bell, CircleUserRound, Scissors } from "lucide-react";
 import {
   getProfileForCurrentUser,
   emptyProfile,
@@ -425,10 +426,10 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
               {isLoggedIn && (
                 <Link
                   href="/notifications"
-                  className="relative flex h-9 w-9 items-center justify-center rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 transition-all"
+                  className="relative flex h-9 w-9 items-center justify-center rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 transition-all text-slate-700"
                   aria-label="Notifications"
                 >
-                  <span className="text-base">🔔</span>
+                  <Bell className="w-4 h-4 text-slate-700" />
                   {notificationCount > 0 && (
                     <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white animate-pulse">
                       {notificationCount}
@@ -441,7 +442,11 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
                   href="/profile"
                   className="inline-flex h-9 items-center gap-2 rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-700 transition-all"
                 >
-                  <span className="text-xs">{isTailor ? "✂️" : "👔"}</span>
+                  {isTailor ? (
+                    <Scissors className="w-3.5 h-3.5 text-slate-700 shrink-0" />
+                  ) : (
+                    <CircleUserRound className="w-3.5 h-3.5 text-slate-700 shrink-0" />
+                  )}
                   <span>{profile.firstName || "Account"}</span>
                 </Link>
               ) : (
@@ -463,7 +468,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
                   className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 text-slate-600 hover:bg-slate-100 transition-colors"
                   aria-label="Notifications"
                 >
-                  <span className="text-base">🔔</span>
+                  <Bell className="w-5 h-5 text-slate-600" />
                   {notificationCount > 0 && (
                     <span className="absolute -top-1 -right-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white animate-pulse">
                       {notificationCount}
@@ -477,7 +482,11 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
                   aria-label="Profile Settings"
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 text-slate-600 hover:bg-slate-100 transition-colors"
                 >
-                  <span className="text-base">{isTailor ? "✂️" : "👔"}</span>
+                  {isTailor ? (
+                    <Scissors className="w-5 h-5 text-slate-600" />
+                  ) : (
+                    <CircleUserRound className="w-5 h-5 text-slate-600" />
+                  )}
                 </Link>
               ) : (
                 <Link
