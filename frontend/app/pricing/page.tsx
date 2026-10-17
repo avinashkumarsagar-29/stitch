@@ -6,7 +6,27 @@ import { showToast } from "../components/Toast";
 import { safeSetLocalStorage, authFetch, getCurrentUserRole } from "../components/profileStorage";
 import { API_URL } from "@/app/config";
 
-const customerPlans = [
+interface PricingPlan {
+  id: string;
+  name: string;
+  priceMonthly: string;
+  priceYearly: string;
+  priceNumMonthly: number;
+  priceNumYearly: number;
+  period: string;
+  description: string;
+  features: string[];
+  cta: string;
+  popular: boolean;
+  color: string;
+  glowColor: string;
+  originalPriceMonthly?: string | null;
+  originalPriceYearly?: string | null;
+  launchBadge?: string | null;
+  comparisonNote?: string | null;
+}
+
+const customerPlans: PricingPlan[] = [
   {
     id: "Alterations",
     name: "Alterations & Repair",
@@ -27,14 +47,18 @@ const customerPlans = [
     popular: false,
     color: "from-amber-500 to-yellow-500",
     glowColor: "group-hover:shadow-amber-500/10",
+    originalPriceMonthly: null,
+    originalPriceYearly: null,
+    launchBadge: null,
+    comparisonNote: null,
   },
   {
     id: "Custom",
     name: "Custom Sewing",
-    priceMonthly: "₹199",
-    priceYearly: "₹159",
-    priceNumMonthly: 199,
-    priceNumYearly: 159,
+    priceMonthly: "₹99",
+    priceYearly: "₹79",
+    priceNumMonthly: 99,
+    priceNumYearly: 79,
     period: "garment",
     description: "Have your raw fabrics custom-stitched into premium garments.",
     features: [
@@ -49,14 +73,18 @@ const customerPlans = [
     popular: true,
     color: "from-[#c322f4] to-[#d779f4]",
     glowColor: "group-hover:shadow-[#c322f4]/20",
+    originalPriceMonthly: "₹199",
+    originalPriceYearly: "₹159",
+    launchBadge: "LAUNCH PRICE",
+    comparisonNote: "Local tailors charge ₹250-300/garment — save up to ₹150 with Stitch",
   },
   {
     id: "Bespoke",
     name: "Bespoke Designer",
-    priceMonthly: "₹299",
-    priceYearly: "₹239",
-    priceNumMonthly: 299,
-    priceNumYearly: 239,
+    priceMonthly: "₹129",
+    priceYearly: "₹103",
+    priceNumMonthly: 129,
+    priceNumYearly: 103,
     period: "garment",
     description: "Premium designer wear, wedding attire, and luxury suits.",
     features: [
@@ -71,10 +99,14 @@ const customerPlans = [
     popular: false,
     color: "from-blue-600 to-indigo-600",
     glowColor: "group-hover:shadow-blue-600/10",
+    originalPriceMonthly: "₹299",
+    originalPriceYearly: "₹239",
+    launchBadge: "50% OFF",
+    comparisonNote: "Premium bespoke tailoring elsewhere starts at ₹500+ — save big with Stitch",
   },
 ];
 
-const tailorPlans = [
+const tailorPlans: PricingPlan[] = [
   {
     id: "Free",
     name: "Free Tier",
@@ -93,14 +125,18 @@ const tailorPlans = [
     popular: false,
     color: "from-gray-400 to-gray-500",
     glowColor: "group-hover:shadow-gray-500/10",
+    originalPriceMonthly: null,
+    originalPriceYearly: null,
+    launchBadge: null,
+    comparisonNote: null,
   },
   {
     id: "Plus",
     name: "Plus Plan",
-    priceMonthly: "₹299",
-    priceYearly: "₹239",
-    priceNumMonthly: 299,
-    priceNumYearly: 239,
+    priceMonthly: "₹149",
+    priceYearly: "₹119",
+    priceNumMonthly: 149,
+    priceNumYearly: 119,
     period: "month",
     description: "Featured listing for more active bookings.",
     features: [
@@ -114,14 +150,18 @@ const tailorPlans = [
     popular: true,
     color: "from-[#c322f4] to-[#d779f4]",
     glowColor: "group-hover:shadow-[#c322f4]/20",
+    originalPriceMonthly: "₹299",
+    originalPriceYearly: "₹239",
+    launchBadge: "LAUNCH PRICE",
+    comparisonNote: "Just 1 extra booking a month covers this plan — most Plus partners get 3x more",
   },
   {
     id: "Pro",
     name: "Pro Plan",
-    priceMonthly: "₹799",
-    priceYearly: "₹639",
-    priceNumMonthly: 799,
-    priceNumYearly: 639,
+    priceMonthly: "₹399",
+    priceYearly: "₹319",
+    priceNumMonthly: 399,
+    priceNumYearly: 319,
     period: "month",
     description: "Top placement and analytics dashboard.",
     features: [
@@ -135,6 +175,10 @@ const tailorPlans = [
     popular: false,
     color: "from-blue-600 to-indigo-600",
     glowColor: "group-hover:shadow-blue-600/10",
+    originalPriceMonthly: "₹799",
+    originalPriceYearly: "₹639",
+    launchBadge: "50% OFF",
+    comparisonNote: "Top placement pays for itself — Pro partners report unlimited booking volume",
   },
 ];
 
@@ -658,10 +702,27 @@ export default function PricingPage() {
         </div>
       </div>
 
+      {showCustomerPlans && (
+        <div className="text-center animate-fade-in mt-3">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-extrabold bg-red-50 text-red-600 border border-red-100 shadow-sm">
+            ⏳ Launch pricing — limited time, ends soon
+          </div>
+        </div>
+      )}
+
+      {showTailorPlans && (
+        <div className="text-center animate-fade-in mt-3">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-extrabold bg-red-50 text-red-600 border border-red-100 shadow-sm">
+            ⏳ Launch pricing for partners — limited time, ends soon
+          </div>
+        </div>
+      )}
+
       {/* Pricing Cards Grid */}
       <div className="grid gap-8 md:grid-cols-3 pt-4">
         {plans.map((tier) => {
           const currentPrice = billingCycle === "monthly" ? tier.priceMonthly : tier.priceYearly;
+          const originalPrice = billingCycle === "monthly" ? tier.originalPriceMonthly : tier.originalPriceYearly;
           const billingDetail = billingCycle === "monthly" ? "billed monthly" : "billed yearly";
 
           const isUserPlanActive = currentUser && currentUser.plan === tier.id;
@@ -697,6 +758,11 @@ export default function PricingPage() {
 
                 {/* Pricing block with subtle transition */}
                 <div className="mt-6 flex flex-col">
+                  {originalPrice && (
+                    <span className="text-sm font-semibold text-gray-400 line-through decoration-red-400 decoration-2 mb-1">
+                      {originalPrice}
+                    </span>
+                  )}
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-4xl font-black text-gray-900 tracking-tight transition-all duration-300">
                       {currentPrice}
@@ -708,7 +774,18 @@ export default function PricingPage() {
                   <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-1.5 transition-opacity duration-300">
                     {billingDetail}
                   </span>
+                  {tier.launchBadge && (
+                    <span className="inline-flex items-center gap-1 mt-2.5 px-2.5 py-1 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-red-50 text-red-600 border border-red-100 w-fit animate-pulse">
+                      🔥 {tier.launchBadge}
+                    </span>
+                  )}
                 </div>
+
+                {tier.comparisonNote && (
+                  <p className="mt-3 text-[11px] text-emerald-600 font-semibold bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2 leading-relaxed">
+                    💰 {tier.comparisonNote}
+                  </p>
+                )}
 
                 <div className="mt-6 h-[1px] bg-gray-100/80" />
 

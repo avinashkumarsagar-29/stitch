@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import AuthGuard from "../components/AuthGuard";
 import BookingForm from "../components/BookingForm";
 
@@ -26,7 +27,9 @@ export default function BookingPage() {
           </div>
 
           <div className="rounded-xl border border-gray-100 bg-gray-50/30 p-6 md:p-8">
-            <BookingForm />
+            <Suspense fallback={<div className="text-xs text-[#c322f4]/60 uppercase tracking-widest font-extrabold animate-pulse">Loading Booking Panel...</div>}>
+              <BookingForm />
+            </Suspense>
           </div>
         </div>
 

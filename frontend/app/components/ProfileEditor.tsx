@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useSyncExternalStore, useEffect } from "react";
+import { CircleUserRound, Scissors } from "lucide-react";
 import {
   emptyProfile,
   getProfileForCurrentUser,
@@ -308,8 +309,16 @@ export default function ProfileEditor() {
         <h1 className="mt-6 font-serif text-[28px] font-bold text-gray-950 leading-tight">
           {displayName}
         </h1>
-        <p className="mt-2 text-xs font-semibold text-[#c322f4] bg-purple-50 border border-purple-100 rounded-full px-3 py-1 uppercase tracking-wide">
-          {userRole === "tailor" ? "✂️ Partner Tailor" : "👔 Customer"}
+        <p className="mt-2 text-xs font-semibold text-[#c322f4] bg-purple-50 border border-purple-100 rounded-full px-3 py-1 uppercase tracking-wide inline-flex items-center gap-1.5">
+          {userRole === "tailor" ? (
+            <>
+              <Scissors className="w-3.5 h-3.5" /> Partner Tailor
+            </>
+          ) : (
+            <>
+              <CircleUserRound className="w-3.5 h-3.5" /> Customer
+            </>
+          )}
         </p>
         <div className="mt-4 space-y-1 text-xs text-gray-400 font-medium">
           <p>{profile.email}</p>

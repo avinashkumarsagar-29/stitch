@@ -6,6 +6,27 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, useEffect, useRef } from "react";
 import { motion, LayoutGroup } from "framer-motion";
 import {
+  Bell,
+  CircleUserRound,
+  Home,
+  CalendarPlus,
+  Briefcase,
+  Truck,
+  LayoutGrid,
+  Info,
+  Tag,
+  Users,
+  Newspaper,
+  Handshake,
+  LayoutDashboard,
+  Scissors,
+  Package,
+  CreditCard,
+  Star,
+  Gift,
+  Settings,
+} from "lucide-react";
+import {
   getProfileForCurrentUser,
   placeholderProfileImage,
   emptyProfile,
@@ -58,46 +79,65 @@ function playNotificationSound() {
   }
 }
 
+function InstallPhoneIcon({ className = "w-[18px] h-[18px]" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7" />
+      <path d="M19 15v6" />
+      <path d="m16 18 3 3 3-3" />
+      <line x1="10" x2="14" y1="6" y2="6" />
+    </svg>
+  );
+}
+
 // Links configuration
 const userLinks = [
-  { label: "Home", href: "/", icon: "🏠" },
-  { label: "Book Now", href: "/booking", icon: "✂️" },
-  { label: "Notifications", href: "/notifications", icon: "🔔" },
-  { label: "Business Orders", href: "/business", icon: "🏢" },
-  { label: "Track Order", href: "/track", icon: "📦" },
-  { label: "Collection", href: "/collection", icon: "🧵" },
-  { label: "About us", href: "/about", icon: "✨" },
-  { label: "Pricing", href: "/pricing", icon: "🏷️ ️" },
-  { label: "Install Stitch", href: "/install", icon: "📲" }
+  { label: "Home", href: "/", icon: <Home className="w-[18px] h-[18px]" /> },
+  { label: "Book Now", href: "/booking", icon: <CalendarPlus className="w-[18px] h-[18px]" /> },
+  { label: "Notifications", href: "/notifications", icon: <Bell className="w-[18px] h-[18px]" /> },
+  { label: "Business Orders", href: "/business", icon: <Briefcase className="w-[18px] h-[18px]" /> },
+  { label: "Track Order", href: "/track", icon: <Truck className="w-[18px] h-[18px]" /> },
+  { label: "Collection", href: "/collection", icon: <LayoutGrid className="w-[18px] h-[18px]" /> },
+  { label: "About us", href: "/about", icon: <Info className="w-[18px] h-[18px]" /> },
+  { label: "Pricing", href: "/pricing", icon: <Tag className="w-[18px] h-[18px]" /> },
+  { label: "Install Stitch", href: "/install", icon: <InstallPhoneIcon className="w-[18px] h-[18px]" /> }
 ];
 
 const tailorLinks = [
-  { label: "Join Stitch", href: "/join", icon: "🤝" },
-  { label: "Notifications", href: "/notifications", icon: "🔔" },
-  { label: "Business Orders", href: "/business", icon: "🏢" },
-  { label: "Update Order", href: "/track", icon: "📦" },
-  { label: "My Dashboard", href: "/dashboard", icon: "📊" },
-  { label: "About us", href: "/about", icon: "✨" },
-  { label: "Pricing", href: "/pricing", icon: "🏷️" },
-  { label: "Install Stitch", href: "/install", icon: "📲" }
+  { label: "Join Stitch", href: "/join", icon: <Handshake className="w-[18px] h-[18px]" /> },
+  { label: "Notifications", href: "/notifications", icon: <Bell className="w-[18px] h-[18px]" /> },
+  { label: "Business Orders", href: "/business", icon: <Briefcase className="w-[18px] h-[18px]" /> },
+  { label: "Update Order", href: "/track", icon: <Truck className="w-[18px] h-[18px]" /> },
+  { label: "My Dashboard", href: "/dashboard", icon: <LayoutDashboard className="w-[18px] h-[18px]" /> },
+  { label: "About us", href: "/about", icon: <Info className="w-[18px] h-[18px]" /> },
+  { label: "Pricing", href: "/pricing", icon: <Tag className="w-[18px] h-[18px]" /> },
+  { label: "Install Stitch", href: "/install", icon: <InstallPhoneIcon className="w-[18px] h-[18px]" /> }
 ];
 
 const adminLinks = [
-  { label: "Dashboard", href: "/admin", icon: "📊" },
-  { label: "User Management", href: "/admin/users", icon: "👥" },
-  { label: "Tailor Applications", href: "/admin/applications", icon: "✂️" },
-  { label: "Bookings Management", href: "/admin/bookings", icon: "📦" },
-  { label: "Business Orders", href: "/admin/business-orders", icon: "💼" },
-  { label: "Payments & Revenue", href: "/admin/payments", icon: "💳" },
-  { label: "Reviews & Ratings", href: "/admin/reviews", icon: "⭐" },
-  { label: "Referral Credits", href: "/admin/referrals", icon: "🎁" },
-  { label: "Settings", href: "/admin/settings", icon: "⚙️" },
-  { label: "Install Stitch", href: "/install", icon: "📲" }
+  { label: "Dashboard", href: "/admin", icon: <LayoutDashboard className="w-[18px] h-[18px]" /> },
+  { label: "User Management", href: "/admin/users", icon: <Users className="w-[18px] h-[18px]" /> },
+  { label: "Tailor Applications", href: "/admin/applications", icon: <Scissors className="w-[18px] h-[18px]" /> },
+  { label: "Bookings Management", href: "/admin/bookings", icon: <Package className="w-[18px] h-[18px]" /> },
+  { label: "Business Orders", href: "/admin/business-orders", icon: <Briefcase className="w-[18px] h-[18px]" /> },
+  { label: "Payments & Revenue", href: "/admin/payments", icon: <CreditCard className="w-[18px] h-[18px]" /> },
+  { label: "Reviews & Ratings", href: "/admin/reviews", icon: <Star className="w-[18px] h-[18px]" /> },
+  { label: "Referral Credits", href: "/admin/referrals", icon: <Gift className="w-[18px] h-[18px]" /> },
+  { label: "Settings", href: "/admin/settings", icon: <Settings className="w-[18px] h-[18px]" /> },
+  { label: "Install Stitch", href: "/install", icon: <InstallPhoneIcon className="w-[18px] h-[18px]" /> }
 ];
 
 const communityLinks = [
-  { label: "Careers", href: "/careers", icon: "💼" },
-  { label: "Blog", href: "/blog", icon: "📚" },
+  { label: "Careers", href: "/careers", icon: <Users className="w-[18px] h-[18px]" /> },
+  { label: "Blog", href: "/blog", icon: <Newspaper className="w-[18px] h-[18px]" /> },
 ];
 
 function subscribe(callback: () => void) {
@@ -164,6 +204,7 @@ export default function Sidebar({
   const profile = useSyncExternalStore(subscribe, getProfileSnapshot, () => emptyProfile);
 
   const [notificationCount, setNotificationCount] = useState(0);
+  const [lastDeliveredBookingId, setLastDeliveredBookingId] = useState<number | null>(null);
   const prevCountRef = useRef(0);
 
   // Framer Motion hover tracking
@@ -174,6 +215,7 @@ export default function Sidebar({
     if (!isLoggedIn) {
       setNotificationCount(0);
       prevCountRef.current = 0;
+      setLastDeliveredBookingId(null);
       return;
     }
 
@@ -330,11 +372,26 @@ export default function Sidebar({
           const response = await authFetch(`${apiUrl}/api/bookings?role=user`);
           const data = await response.json();
           if (response.ok && data.bookings) {
-            const matching = data.bookings.filter(
-              (b: any) => Number(b.userId) === Number(currentUser.id) && b.status === "pending-payment"
+            const userBookings = data.bookings.filter(
+              (b: any) => Number(b.userId) === Number(currentUser.id)
             );
-            const confirmed = data.bookings.filter(
-              (b: any) => Number(b.userId) === Number(currentUser.id) && b.status === "booked"
+
+            // Find the latest delivered booking
+            const deliveredBookings = userBookings.filter(
+              (b: any) => b.status?.toLowerCase() === "delivered"
+            );
+            if (deliveredBookings.length > 0) {
+              deliveredBookings.sort((a: any, b: any) => Number(b.id) - Number(a.id));
+              setLastDeliveredBookingId(Number(deliveredBookings[0].id));
+            } else {
+              setLastDeliveredBookingId(null);
+            }
+
+            const matching = userBookings.filter(
+              (b: any) => b.status === "pending-payment"
+            );
+            const confirmed = userBookings.filter(
+              (b: any) => b.status === "booked"
             );
             const newCount = matching.length + confirmed.length * 2 + businessCount;
             if (newCount > prevCountRef.current) {
@@ -357,13 +414,16 @@ export default function Sidebar({
   const isTailor = userRole === "tailor";
   const isAdmin = userRole === "admin";
   const homeHref = isAdmin ? "/admin" : isTailor ? "/dashboard" : isLoggedIn ? "/" : "/";
+  const userLinksWithReorder = lastDeliveredBookingId
+    ? [...userLinks, { label: "Book Again", href: `/booking?reorder=${lastDeliveredBookingId}`, icon: "🔄" }]
+    : userLinks;
   const filteredLinks = (
     isAdmin
       ? adminLinks
       : isTailor
         ? tailorLinks
         : isLoggedIn
-          ? userLinks
+          ? userLinksWithReorder
           : userLinks.filter((link) => link.label !== "Book Now" && link.label !== "Track Order" && link.label !== "Notifications")
   ).filter((link) => !isStandalone || link.href !== "/install");
   const profileImage = profile.image || placeholderProfileImage;
@@ -386,40 +446,40 @@ export default function Sidebar({
   const getLinkColorClasses = (index: number) => {
     const colors = [
       {
-        bg: "bg-blue-50/70",
-        textClass: "text-blue-600",
-        glow: "shadow-[0_0_15px_-3px_rgba(59,130,246,0.15)] border-l-4 border-blue-500",
-        hoverText: "group-hover:text-blue-600"
-      },
-      {
-        bg: "bg-purple-50/70",
-        textClass: "text-purple-600",
+        bg: "bg-purple-50/70 dark:bg-purple-950/40",
+        textClass: "text-purple-600 dark:text-purple-400",
         glow: "shadow-[0_0_15px_-3px_rgba(168,85,247,0.15)] border-l-4 border-purple-500",
-        hoverText: "group-hover:text-purple-600"
+        hoverText: "group-hover:text-purple-600 dark:group-hover:text-purple-400"
       },
       {
-        bg: "bg-emerald-50/70",
-        textClass: "text-emerald-600",
+        bg: "bg-blue-50/70 dark:bg-blue-950/40",
+        textClass: "text-blue-600 dark:text-blue-400",
+        glow: "shadow-[0_0_15px_-3px_rgba(59,130,246,0.15)] border-l-4 border-blue-500",
+        hoverText: "group-hover:text-blue-600 dark:group-hover:text-blue-400"
+      },
+      {
+        bg: "bg-emerald-50/70 dark:bg-emerald-950/40",
+        textClass: "text-emerald-600 dark:text-emerald-400",
         glow: "shadow-[0_0_15px_-3px_rgba(16,185,129,0.15)] border-l-4 border-emerald-500",
-        hoverText: "group-hover:text-emerald-600"
+        hoverText: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
       },
       {
-        bg: "bg-amber-50/70",
-        textClass: "text-amber-600",
+        bg: "bg-amber-50/70 dark:bg-amber-950/40",
+        textClass: "text-amber-600 dark:text-amber-400",
         glow: "shadow-[0_0_15px_-3px_rgba(245,158,11,0.15)] border-l-4 border-amber-500",
-        hoverText: "group-hover:text-amber-600"
+        hoverText: "group-hover:text-amber-600 dark:group-hover:text-amber-400"
       },
       {
-        bg: "bg-rose-50/70",
-        textClass: "text-rose-600",
+        bg: "bg-rose-50/70 dark:bg-rose-950/40",
+        textClass: "text-rose-600 dark:text-rose-400",
         glow: "shadow-[0_0_15px_-3px_rgba(244,63,94,0.15)] border-l-4 border-rose-500",
-        hoverText: "group-hover:text-rose-600"
+        hoverText: "group-hover:text-rose-600 dark:group-hover:text-rose-400"
       },
       {
-        bg: "bg-cyan-50/70",
-        textClass: "text-cyan-600",
+        bg: "bg-cyan-50/70 dark:bg-cyan-950/40",
+        textClass: "text-cyan-600 dark:text-cyan-400",
         glow: "shadow-[0_0_15px_-3px_rgba(6,182,212,0.15)] border-l-4 border-cyan-500",
-        hoverText: "group-hover:text-cyan-600"
+        hoverText: "group-hover:text-cyan-600 dark:group-hover:text-cyan-400"
       }
     ];
     return colors[index % colors.length];
@@ -510,7 +570,12 @@ export default function Sidebar({
                       {profile.fullName || "My Account"}
                     </p>
                     <p className="text-[9px] font-semibold uppercase tracking-wider text-[#c322f4] mt-0.5">
-                      {isAdmin ? "⚙️ Admin" : isTailor ? "✂️ Tailor Partner" : "👔 Customer"}
+                      {isAdmin ? "⚙️ Admin" : isTailor ? "✂️ Tailor Partner" : (
+                        <span className="inline-flex items-center gap-1">
+                          <CircleUserRound className="w-3 h-3 text-[#c322f4]" />
+                          Customer
+                        </span>
+                      )}
                     </p>
                   </div>
                   <span className="text-[10px] text-gray-400 font-bold transition-colors duration-300 group-hover:text-purple-500">
@@ -536,7 +601,7 @@ export default function Sidebar({
                             : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                         }`}
                       >
-                        <span>👤</span> Profile Settings
+                        <CircleUserRound className="w-4 h-4" /> Profile Settings
                       </Link>
                     )}
                     <button
@@ -606,7 +671,7 @@ export default function Sidebar({
                       {active && (
                         <motion.div
                           layoutId="activeHighlightPillLight"
-                          className={`absolute inset-0 rounded-lg -z-10 bg-gray-100/90 border border-gray-200/50 ${themeClasses.glow}`}
+                          className={`absolute inset-0 rounded-lg -z-10 ${themeClasses.bg} border border-gray-200/50 ${themeClasses.glow}`}
                           transition={{ type: "spring", stiffness: 300, damping: 25 }}
                         />
                       )}
@@ -616,7 +681,7 @@ export default function Sidebar({
                         whileHover={{ x: 3 }}
                         transition={{ type: "spring", stiffness: 400, damping: 22 }}
                       >
-                        <span className="text-base">
+                        <span className={`flex items-center justify-center shrink-0 w-5 h-5 transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>
                           {link.icon}
                         </span>
                         <span className={`transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>
@@ -678,7 +743,7 @@ export default function Sidebar({
                       {active && (
                         <motion.div
                           layoutId="activeHighlightPillLight"
-                          className={`absolute inset-0 rounded-lg -z-10 bg-gray-100/90 border border-gray-200/50 ${themeClasses.glow}`}
+                          className={`absolute inset-0 rounded-lg -z-10 ${themeClasses.bg} border border-gray-200/50 ${themeClasses.glow}`}
                           transition={{ type: "spring", stiffness: 300, damping: 25 }}
                         />
                       )}
@@ -688,7 +753,7 @@ export default function Sidebar({
                         whileHover={{ x: 3 }}
                         transition={{ type: "spring", stiffness: 400, damping: 22 }}
                       >
-                        <span className="text-base">
+                        <span className={`flex items-center justify-center shrink-0 w-5 h-5 transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>
                           {link.icon}
                         </span>
                         <span className={`transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>

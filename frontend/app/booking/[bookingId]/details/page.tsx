@@ -78,6 +78,26 @@ export default function BookingDetailsPage() {
   });
   const [selectedClothFiles, setSelectedClothFiles] = useState<File[]>([]);
   const [clothImagesPreviews, setClothImagesPreviews] = useState<string[]>([]);
+  const [isPrefilled, setIsPrefilled] = useState(false);
+
+  useEffect(() => {
+    const reorderClothParam = searchParams.get("reorderCloth");
+    if (reorderClothParam) {
+      try {
+        const parsed = JSON.parse(reorderClothParam);
+        setDetails((prev) => ({
+          ...prev,
+          clothCategory: parsed.clothCategory || prev.clothCategory,
+          material: parsed.material || prev.material,
+          clothQuantity: parsed.clothQuantity ? String(parsed.clothQuantity) : prev.clothQuantity,
+          approxPrice: parsed.approxPrice ? String(parsed.approxPrice) : prev.approxPrice,
+        }));
+        setIsPrefilled(true);
+      } catch (err) {
+        console.error("Failed to parse reorderCloth query param:", err);
+      }
+    }
+  }, [searchParams]);
   const [measurements, setMeasurements] = useState({
     chest: "",
     waist: "",
@@ -282,6 +302,11 @@ export default function BookingDetailsPage() {
               </p>
             ) : (
               <form onSubmit={handleSubmit} className="mt-8 grid gap-5">
+                {isPrefilled && (
+                  <div className="rounded-xl bg-purple-50/50 border border-purple-100/60 p-3.5 text-xs text-[#c322f4] font-semibold flex items-center gap-2 animate-fade-in">
+                    <span>🔄</span> Prefilled from your last order — feel free to change anything
+                  </div>
+                )}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <SelectField
                     label="Category of Cloth"

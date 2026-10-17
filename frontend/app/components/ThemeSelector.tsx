@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Sun, Scroll } from "lucide-react";
 
 type Theme = "light" | "classic";
 
@@ -10,10 +11,10 @@ export default function ThemeSelector() {
 
   useEffect(() => {
     setMounted(true);
-    const savedTheme = localStorage.getItem("stitch-theme") as Theme;
-    if (savedTheme === "light" || savedTheme === "classic") {
-      setTheme(savedTheme);
-      applyTheme(savedTheme);
+    const savedTheme = localStorage.getItem("stitch-theme");
+    if (savedTheme === "classic") {
+      setTheme("classic");
+      applyTheme("classic");
     } else {
       setTheme("light");
       applyTheme("light");
@@ -27,13 +28,8 @@ export default function ThemeSelector() {
     localStorage.setItem("stitch-theme", newTheme);
   }
 
-  function handleCycle() {
-    let nextTheme: Theme = "light";
-    if (theme === "light") {
-      nextTheme = "classic";
-    } else if (theme === "classic") {
-      nextTheme = "light";
-    }
+  function handleToggle() {
+    const nextTheme: Theme = theme === "light" ? "classic" : "light";
     setTheme(nextTheme);
     applyTheme(nextTheme);
   }
@@ -44,25 +40,43 @@ export default function ThemeSelector() {
       <button
         type="button"
         disabled
-        className="inline-flex h-9 items-center gap-2 rounded-full bg-slate-50 border border-slate-100 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 opacity-60"
+        className="inline-flex h-9 items-center gap-1.5 md:gap-2 rounded-full bg-slate-50 border border-slate-100 px-3 md:px-4 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 opacity-60"
+        aria-label="Theme toggle loading"
       >
-        <span>☀️</span>
+        <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
         <span>Light</span>
       </button>
     );
   }
 
-  const emoji = theme === "light" ? "☀️" : "📜";
-  const label = theme === "light" ? "Light" : "Classic";
+  const isClassic = theme === "classic";
+  const label = isClassic ? "Classic" : "Light";
 
   return (
     <button
       type="button"
-      onClick={handleCycle}
-      className="inline-flex h-9 items-center gap-2 rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-700 transition-all cursor-pointer"
-      aria-label={`Change theme. Current theme: ${label}`}
+      onClick={handleToggle}
+      style={
+        isClassic
+          ? {
+              backgroundColor: "#efe6d2",
+              borderColor: "#e8dec9",
+              color: "#473a2b",
+            }
+          : undefined
+      }
+      className={`inline-flex h-9 items-center gap-1.5 md:gap-2 rounded-full border px-3 md:px-4 text-[10px] font-extrabold uppercase tracking-widest transition-all cursor-pointer ${
+        isClassic
+          ? "hover:brightness-95 shadow-xs"
+          : "bg-slate-50 border-slate-100 hover:bg-slate-100 hover:border-slate-200 text-slate-700"
+      }`}
+      aria-label={`Toggle theme. Current theme: ${label}`}
     >
-      <span className="text-xs">{emoji}</span>
+      {isClassic ? (
+        <Scroll className="w-3.5 h-3.5 text-[#7a6855] shrink-0" />
+      ) : (
+        <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+      )}
       <span>{label}</span>
     </button>
   );

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import { CircleUserRound, Scissors } from "lucide-react";
 import {
   getProfileForCurrentUser,
   placeholderProfileImage,
@@ -122,8 +123,16 @@ export default function AuthActions({ isMobile = false }: { isMobile?: boolean }
               >
                 {profile.fullName || "My Profile"}
               </Link>
-              <span className="text-[10px] font-semibold text-[#c322f4] bg-purple-50 border border-purple-100 rounded-full px-2 py-0.5 w-fit uppercase tracking-wider mt-1">
-                {userRole === "tailor" ? "✂️ Tailor" : "👔 Customer"}
+              <span className="text-[10px] font-semibold text-[#c322f4] bg-purple-50 border border-purple-100 rounded-full px-2 py-0.5 w-fit uppercase tracking-wider mt-1 inline-flex items-center gap-1">
+                {userRole === "tailor" ? (
+                  <>
+                    <Scissors className="w-3 h-3" /> Tailor
+                  </>
+                ) : (
+                  <>
+                    <CircleUserRound className="w-3 h-3" /> Customer
+                  </>
+                )}
               </span>
             </div>
           </div>
