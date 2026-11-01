@@ -566,7 +566,7 @@ export default function Sidebar({
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-gray-900 truncate transition-colors duration-300 group-hover:text-purple-600">
+                    <p className="text-[13px] font-bold text-gray-900 truncate transition-colors duration-300 group-hover:text-purple-600">
                       {profile.fullName || "My Account"}
                     </p>
                     <p className="text-[9px] font-semibold uppercase tracking-wider text-[#c322f4] mt-0.5">
@@ -590,7 +590,7 @@ export default function Sidebar({
                   }`}
                   style={{ maxHeight: profileOpen ? "150px" : "0px" }}
                 >
-                  <div className="flex flex-col gap-1 text-xs">
+                  <div className="flex flex-col gap-1 text-[13px]">
                     {!isAdmin && (
                       <Link
                         href="/profile"
@@ -598,18 +598,20 @@ export default function Sidebar({
                         className={`flex items-center gap-2 px-3 py-2 rounded-lg font-medium transition-all duration-300 hover:translate-x-1 ${
                           pathname === "/profile"
                             ? "bg-purple-50 text-[#c322f4]"
-                            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                            : "text-[#333333] hover:bg-gray-100 hover:text-gray-900"
                         }`}
                       >
-                        <CircleUserRound className="w-4 h-4" /> Profile Settings
+                        <CircleUserRound className="w-4 h-4" />
+                        <span className="sidenav-link-label text-[13px] leading-[18px]">Profile Settings</span>
                       </Link>
                     )}
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2 px-3 py-2 rounded-lg font-medium text-red-600 hover:bg-red-50 hover:translate-x-1 text-left transition-all duration-300 cursor-pointer"
+                      className="flex w-full items-center gap-2 px-3 py-2 rounded-lg font-medium text-red-600 hover:bg-red-50 hover:translate-x-1 text-left transition-all duration-300 cursor-pointer text-[13px]"
                     >
-                      <span>🚪</span> Log out
+                      <span>🚪</span>
+                      <span className="sidenav-link-label text-[13px] leading-[18px] text-red-600">Log out</span>
                     </button>
                   </div>
                 </div>
@@ -630,7 +632,7 @@ export default function Sidebar({
                   <Link
                     href="/login"
                     onClick={handleLinkClick}
-                    className="w-full block rounded-lg bg-gradient-to-r from-[#d779f4] to-[#c322f4] py-2 text-center text-xs font-bold text-white shadow-sm hover:scale-[1.03] active:scale-[0.98] hover:shadow-purple-500/20 hover:shadow-md transition-all duration-300"
+                    className="w-full block rounded-lg bg-gradient-to-r from-[#d779f4] to-[#c322f4] py-2 text-center text-[13px] font-bold text-white shadow-sm hover:scale-[1.03] active:scale-[0.98] hover:shadow-purple-500/20 hover:shadow-md transition-all duration-300"
                   >
                     Sign In
                   </Link>
@@ -643,7 +645,7 @@ export default function Sidebar({
               <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 px-3">
                 Core Analysis / Services
               </p>
-              <nav className="flex flex-col gap-1 text-xs font-bold">
+              <nav className="flex flex-col gap-1 text-[13px]">
                 {filteredLinks.map((link, idx) => {
                   const active = pathname === link.href;
                   const isNotif = link.href === "/notifications";
@@ -655,7 +657,7 @@ export default function Sidebar({
                       onClick={handleLinkClick}
                       onMouseEnter={() => setHoveredHref(link.href)}
                       className={`group relative flex items-center justify-between px-3 py-2.5 rounded-lg transition-all duration-300 active:scale-[0.98] ${
-                        active ? "text-gray-900 font-bold" : "text-gray-600 hover:text-gray-900"
+                        active ? "text-gray-900 font-semibold" : "text-[#333333] hover:text-gray-900 font-medium"
                       }`}
                     >
                       {/* Hover Pill highlight */}
@@ -684,7 +686,7 @@ export default function Sidebar({
                         <span className={`flex items-center justify-center shrink-0 w-5 h-5 transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>
                           {link.icon}
                         </span>
-                        <span className={`transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>
+                        <span className={`sidenav-link-label text-[13px] leading-[18px] transition-colors duration-300 ${active ? themeClasses.textClass : "text-[#333333] " + themeClasses.hoverText}`}>
                           {link.label}
                         </span>
                       </motion.div>
@@ -715,7 +717,7 @@ export default function Sidebar({
               <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 px-3">
                 Community
               </p>
-              <nav className="flex flex-col gap-1 text-xs font-bold">
+              <nav className="flex flex-col gap-1 text-[13px]">
                 {communityLinks.map((link, idx) => {
                   const active = pathname === link.href;
                   const delayIndex = filteredLinks.length + idx;
@@ -727,7 +729,7 @@ export default function Sidebar({
                       onClick={handleLinkClick}
                       onMouseEnter={() => setHoveredHref(link.href)}
                       className={`group relative flex items-center justify-between px-3 py-2.5 rounded-lg transition-all duration-300 active:scale-[0.98] ${
-                        active ? "text-gray-900 font-bold" : "text-gray-600 hover:text-gray-900"
+                        active ? "text-gray-900 font-semibold" : "text-[#333333] hover:text-gray-900 font-medium"
                       }`}
                     >
                       {/* Hover Pill highlight */}
@@ -756,7 +758,7 @@ export default function Sidebar({
                         <span className={`flex items-center justify-center shrink-0 w-5 h-5 transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>
                           {link.icon}
                         </span>
-                        <span className={`transition-colors duration-300 ${active ? themeClasses.textClass : themeClasses.hoverText}`}>
+                        <span className={`sidenav-link-label text-[13px] leading-[18px] transition-colors duration-300 ${active ? themeClasses.textClass : "text-[#333333] " + themeClasses.hoverText}`}>
                           {link.label}
                         </span>
                       </motion.div>

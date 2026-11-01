@@ -440,7 +440,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
               {isLoggedIn ? (
                 <Link
                   href="/profile"
-                  className="inline-flex h-9 items-center gap-2 rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-700 transition-all"
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-700 transition-all cursor-pointer"
                 >
                   {isTailor ? (
                     <Scissors className="w-3.5 h-3.5 text-slate-700 shrink-0" />
@@ -452,9 +452,10 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
               ) : (
                 <Link
                   href="/login"
-                  className="inline-flex h-9 items-center gap-2 rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-700 transition-all"
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-slate-50 border border-slate-100 hover:bg-slate-100 hover:border-slate-200 px-5 text-[10px] font-extrabold uppercase tracking-widest text-slate-700 transition-all cursor-pointer"
                 >
-                  🔑 Sign In
+                  <CircleUserRound className="w-3.5 h-3.5 text-slate-700 shrink-0" />
+                  <span>Sign In</span>
                 </Link>
               )}
               <ThemeSelector />
@@ -494,7 +495,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
                   aria-label="Sign In"
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 text-slate-600 hover:bg-slate-100 transition-colors"
                 >
-                  🔑
+                  <CircleUserRound className="w-5 h-5 text-slate-600" />
                 </Link>
               )}
               <ThemeSelector />
