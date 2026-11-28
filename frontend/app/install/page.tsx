@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Zap, Ruler, Bell, Package, Download, CheckCircle2, Loader2 } from "lucide-react";
 import { showToast } from "../components/Toast";
 
 export default function InstallPage() {
@@ -117,7 +118,7 @@ export default function InstallPage() {
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#c322f4] animate-pulse" />
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#c322f4]">
-                📲 Stitch Mobile PWA
+                Stitch Mobile PWA
               </span>
             </div>
 
@@ -131,32 +132,40 @@ export default function InstallPage() {
 
             <div className="grid gap-4 sm:grid-cols-2 pt-2">
               <div className="p-4 rounded-xl border border-gray-100 bg-gray-50/30">
-                <span className="text-xl">⚡</span>
-                <h3 className="font-bold text-xs text-gray-950 mt-2">Fast & Lightweight</h3>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-[#c322f4] border border-purple-100">
+                  <Zap className="w-4 h-4" />
+                </span>
+                <h3 className="font-bold text-xs text-gray-950 mt-3">Fast & Lightweight</h3>
                 <p className="text-[10px] text-gray-400 mt-1 leading-relaxed">
                   Loads instantly without consuming memory or requiring app store updates.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl border border-gray-100 bg-gray-50/30">
-                <span className="text-xl">📏</span>
-                <h3 className="font-bold text-xs text-gray-950 mt-2">Offline Measurements</h3>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-[#d2a22e] border border-amber-100">
+                  <Ruler className="w-4 h-4" />
+                </span>
+                <h3 className="font-bold text-xs text-gray-950 mt-3">Offline Measurements</h3>
                 <p className="text-[10px] text-gray-400 mt-1 leading-relaxed">
                   View your body profile measurements and order history even without internet.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl border border-gray-100 bg-gray-50/30">
-                <span className="text-xl">🔔</span>
-                <h3 className="font-bold text-xs text-gray-950 mt-2">Real-time Updates</h3>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-[#c322f4] border border-purple-100">
+                  <Bell className="w-4 h-4" />
+                </span>
+                <h3 className="font-bold text-xs text-gray-950 mt-3">Real-time Updates</h3>
                 <p className="text-[10px] text-gray-400 mt-1 leading-relaxed">
                   Get instant push notifications for booking confirmations and tailor status updates.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl border border-gray-100 bg-gray-50/30">
-                <span className="text-xl">📦</span>
-                <h3 className="font-bold text-xs text-gray-950 mt-2">Direct Order Tracking</h3>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-[#d2a22e] border border-amber-100">
+                  <Package className="w-4 h-4" />
+                </span>
+                <h3 className="font-bold text-xs text-gray-950 mt-3">Direct Order Tracking</h3>
                 <p className="text-[10px] text-gray-400 mt-1 leading-relaxed">
                   Track your custom tailored clothes pickup and deliveries easily from home.
                 </p>
@@ -169,16 +178,18 @@ export default function InstallPage() {
                 <button
                   type="button"
                   onClick={handleInstallClick}
-                  className="rounded-xl bg-gradient-to-r from-[#d779f4] to-[#c322f4] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#c322f4]/15 hover:shadow-lg hover:shadow-[#c322f4]/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#d779f4] to-[#c322f4] px-6 py-3 text-sm font-bold text-white shadow-md shadow-[#c322f4]/15 hover:shadow-lg hover:shadow-[#c322f4]/30 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer"
                 >
-                  📥 Install Directly on this Device
+                  <Download className="w-4 h-4" />
+                  <span>Install Directly on this Device</span>
                 </button>
               </div>
             )}
 
             {isInstalled && (
               <div className="pt-4 flex items-center gap-2 text-emerald-600 font-bold text-xs">
-                <span>✓</span> Stitch is installed on this device in standalone mode.
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>Stitch is installed on this device in standalone mode.</span>
               </div>
             )}
           </div>
@@ -201,7 +212,7 @@ export default function InstallPage() {
                 />
               ) : (
                 <div className="flex flex-col items-center gap-2">
-                  <span className="text-3xl animate-spin">⌛</span>
+                  <Loader2 className="w-7 h-7 text-[#c322f4] animate-spin" />
                   <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Generating QR...</span>
                 </div>
               )}

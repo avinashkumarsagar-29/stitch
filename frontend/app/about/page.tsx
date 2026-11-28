@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Check } from "lucide-react";
 import RoleRestrictedJoinButton from "../components/RoleRestrictedJoinButton";
 
 const values = [
@@ -49,7 +50,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#c322f4] animate-pulse" />
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#c322f4]">
-                ✨ About Stitch
+                About Stitch
               </span>
             </div>
 
@@ -100,7 +101,7 @@ export default function AboutPage() {
       <div className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-10 shadow-sm space-y-10">
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold bg-[#d2a22e]/10 text-[#d2a22e] border border-[#d2a22e]/20 uppercase tracking-widest mb-3.5">
-            🧵 Core Values
+            Core Values
           </span>
           <h2 className="font-serif text-[28px] font-extrabold tracking-tight text-gray-900 sm:text-[34px]">
             What we stand for
@@ -116,8 +117,8 @@ export default function AboutPage() {
               key={value.title}
               className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-50 text-[#c322f4] border border-purple-100 shadow-sm font-bold text-sm mb-4">
-                ✓
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-50 text-[#c322f4] border border-purple-100 shadow-sm mb-4">
+                <Check className="w-4 h-4" />
               </span>
               <h3 className="text-base font-bold text-gray-950">
                 {value.title}

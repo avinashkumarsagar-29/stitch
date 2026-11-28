@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore, Suspense } from "react";
+import { Scissors } from "lucide-react";
 import BookingForm from "./components/BookingForm";
 import { getCurrentUserRole } from "./components/profileStorage";
 
@@ -172,7 +173,7 @@ export default function Home() {
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#c322f4] animate-pulse" />
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#c322f4]">
-                ✨ India&apos;s Premium Tech-Atelier
+                India&apos;s Premium Tech-Atelier
               </span>
             </div>
 
@@ -217,8 +218,10 @@ export default function Home() {
             />
             {/* scripture lens overlay style */}
             <div className="absolute bottom-3 right-3 left-3 bg-white/90 backdrop-blur-md border border-white/50 rounded-xl p-3.5 shadow-sm max-w-[245px] animate-fade-in-up">
-              <span className="text-lg">🧵</span>
-              <h4 className="mt-1 text-xs font-bold text-gray-900">Custom Garment Care</h4>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-50 text-[#c322f4] border border-purple-100">
+                <Scissors className="w-3.5 h-3.5" />
+              </span>
+              <h4 className="mt-2 text-xs font-bold text-gray-900">Custom Garment Care</h4>
               <p className="text-[10px] text-gray-500 mt-0.5 leading-normal">Premium fit & styling for your custom fabric orders.</p>
             </div>
           </div>
@@ -229,7 +232,7 @@ export default function Home() {
       <div className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-8 shadow-sm">
         <div className="mb-6">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold bg-[#d2a22e]/10 text-[#d2a22e] border border-[#d2a22e]/20 uppercase tracking-widest mb-2.5">
-            ✂️ Exquisite Offerings
+            Exquisite Offerings
           </span>
           <h2 className="font-serif text-[28px] font-extrabold uppercase leading-none tracking-wider text-gray-900">
             Our Services
@@ -257,7 +260,7 @@ export default function Home() {
         <div className="mt-8 grid gap-8 md:grid-cols-[1.3fr_1fr] items-center">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9px] font-extrabold bg-[#c322f4]/10 text-[#c322f4] border border-[#c322f4]/15 uppercase tracking-widest w-fit">
-              ★ Spotlight
+              Spotlight
             </span>
             <h3 className="font-serif text-2xl font-bold text-gray-900">
               {services[activeService].title}
@@ -291,7 +294,7 @@ export default function Home() {
       <div className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-8 shadow-sm">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold bg-[#c322f4]/10 text-[#c322f4] border border-[#c322f4]/20 uppercase tracking-widest mb-2.5">
-            🧵 Our Process
+            Our Process
           </span>
           <h2 className="font-serif text-[28px] font-extrabold leading-none tracking-tight text-gray-900">
             How it works
@@ -348,7 +351,7 @@ export default function Home() {
       <div className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-10 shadow-sm">
         <div className="text-center mb-8">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold bg-[#c322f4]/10 text-[#c322f4] border border-[#c322f4]/20 uppercase tracking-widest mb-3.5">
-            💼 Partnership Opportunity
+            Partnership Opportunity
           </span>
           <h2 className="font-serif text-[32px] font-bold tracking-tight text-gray-900 sm:text-[38px]">
             Join Stitch
@@ -396,7 +399,7 @@ export default function Home() {
       <div className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-10 shadow-sm space-y-10">
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold bg-[#d2a22e]/10 text-[#d2a22e] border border-[#d2a22e]/20 uppercase tracking-widest mb-3.5">
-            ⭐ Client Love
+            Client Love
           </span>
           <h2 className="mx-auto max-w-[500px] font-serif text-[28px] font-extrabold leading-tight tracking-tight text-gray-900">
             Trusted by Lakhs of Customers

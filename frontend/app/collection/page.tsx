@@ -96,7 +96,7 @@ export default function CollectionPage() {
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#c322f4] animate-pulse" />
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#c322f4]">
-                ✨ Our Collection
+                Our Collection
               </span>
             </div>
 
@@ -138,7 +138,7 @@ export default function CollectionPage() {
       <div className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-10 shadow-sm space-y-10">
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold bg-[#d2a22e]/10 text-[#d2a22e] border border-[#d2a22e]/20 uppercase tracking-widest mb-3.5">
-            🧵 Real Craft
+            Real Craft
           </span>
           <h2 className="font-serif text-[28px] font-extrabold uppercase leading-none tracking-wider text-gray-900">
             Studio Showpieces
