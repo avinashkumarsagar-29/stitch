@@ -25,6 +25,7 @@ import {
   Star,
   Gift,
   Settings,
+  Phone,
 } from "lucide-react";
 import {
   getProfileForCurrentUser,
@@ -107,6 +108,7 @@ const userLinks = [
   { label: "Track Order", href: "/track", icon: <Truck className="w-[18px] h-[18px]" /> },
   { label: "Collection", href: "/collection", icon: <LayoutGrid className="w-[18px] h-[18px]" /> },
   { label: "About us", href: "/about", icon: <Info className="w-[18px] h-[18px]" /> },
+  { label: "Contact Us", href: "/contact", icon: <Phone className="w-[18px] h-[18px]" /> },
   { label: "Pricing", href: "/pricing", icon: <Tag className="w-[18px] h-[18px]" /> },
   { label: "Install Stitch", href: "/install", icon: <InstallPhoneIcon className="w-[18px] h-[18px]" /> }
 ];
@@ -118,6 +120,7 @@ const tailorLinks = [
   { label: "Update Order", href: "/track", icon: <Truck className="w-[18px] h-[18px]" /> },
   { label: "My Dashboard", href: "/dashboard", icon: <LayoutDashboard className="w-[18px] h-[18px]" /> },
   { label: "About us", href: "/about", icon: <Info className="w-[18px] h-[18px]" /> },
+  { label: "Contact Us", href: "/contact", icon: <Phone className="w-[18px] h-[18px]" /> },
   { label: "Pricing", href: "/pricing", icon: <Tag className="w-[18px] h-[18px]" /> },
   { label: "Install Stitch", href: "/install", icon: <InstallPhoneIcon className="w-[18px] h-[18px]" /> }
 ];
