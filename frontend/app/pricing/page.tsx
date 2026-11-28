@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect, useSyncExternalStore } from "react";
+import { CreditCard, Clock, Check } from "lucide-react";
 import { showToast } from "../components/Toast";
 import { safeSetLocalStorage, authFetch, getCurrentUserRole } from "../components/profileStorage";
 import { API_URL } from "@/app/config";
@@ -547,7 +548,9 @@ export default function PricingPage() {
             <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#c322f4] via-[#d779f4] to-[#d2a22e] rounded-t-3xl" />
 
             <div className="flex flex-col items-center text-center space-y-3">
-              <span className="text-4xl">💳</span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-[#c322f4] border border-purple-100">
+                <CreditCard className="w-6 h-6" />
+              </span>
               <h3 className="text-lg font-black text-gray-900 uppercase tracking-tight">Razorpay Sandbox Simulator</h3>
               <p className="text-xs text-gray-500 max-w-[320px]">
                 No Razorpay credentials found in server environment variables. Simulating payment checkout in development sandbox.
@@ -598,7 +601,7 @@ export default function PricingPage() {
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#c322f4] animate-pulse" />
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#c322f4]">
-              {showTailorPlans ? "💼 Partner Subscription Plans" : "🏷️ Simple & Transparent Pricing"}
+              {showTailorPlans ? "Partner Subscription Plans" : "Simple & Transparent Pricing"}
             </span>
           </div>
 
@@ -698,14 +701,15 @@ export default function PricingPage() {
 
       <div className="text-center animate-fade-in">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-600 border border-emerald-100 shadow-sm animate-pulse">
-          ⚡ SAVE UP TO 20% WITH YEARLY BILLING
+          SAVE UP TO 20% WITH YEARLY BILLING
         </div>
       </div>
 
       {showCustomerPlans && (
         <div className="text-center animate-fade-in mt-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-extrabold bg-red-50 text-red-600 border border-red-100 shadow-sm">
-            ⏳ Launch pricing — limited time, ends soon
+            <Clock className="w-3.5 h-3.5 shrink-0" />
+            <span>Launch pricing — limited time, ends soon</span>
           </div>
         </div>
       )}
@@ -713,7 +717,8 @@ export default function PricingPage() {
       {showTailorPlans && (
         <div className="text-center animate-fade-in mt-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-extrabold bg-red-50 text-red-600 border border-red-100 shadow-sm">
-            ⏳ Launch pricing for partners — limited time, ends soon
+            <Clock className="w-3.5 h-3.5 shrink-0" />
+            <span>Launch pricing for partners — limited time, ends soon</span>
           </div>
         </div>
       )}
@@ -776,14 +781,14 @@ export default function PricingPage() {
                   </span>
                   {tier.launchBadge && (
                     <span className="inline-flex items-center gap-1 mt-2.5 px-2.5 py-1 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-red-50 text-red-600 border border-red-100 w-fit animate-pulse">
-                      🔥 {tier.launchBadge}
+                      {tier.launchBadge}
                     </span>
                   )}
                 </div>
 
                 {tier.comparisonNote && (
                   <p className="mt-3 text-[11px] text-emerald-600 font-semibold bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2 leading-relaxed">
-                    💰 {tier.comparisonNote}
+                    {tier.comparisonNote}
                   </p>
                 )}
 
@@ -792,8 +797,8 @@ export default function PricingPage() {
                 <ul className="mt-6 space-y-4">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3 text-xs text-gray-600 leading-normal">
-                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#c322f4]/10 text-[#c322f4] font-bold text-[10px]">
-                        ✓
+                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#c322f4]/10 text-[#c322f4]">
+                        <Check className="w-2.5 h-2.5" />
                       </span>
                       <span>{feature}</span>
                     </li>
@@ -826,7 +831,7 @@ export default function PricingPage() {
         <div className="rounded-2xl border border-gray-200/80 bg-white p-6 md:p-10 shadow-sm space-y-8">
           <div>
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold bg-[#d2a22e]/10 text-[#d2a22e] border border-[#d2a22e]/20 uppercase tracking-widest mb-3.5">
-              ❓ FAQ
+              FAQ
             </span>
             <h2 className="font-serif text-[24px] font-extrabold tracking-tight text-gray-900 sm:text-[28px]">
               Frequently Asked Questions

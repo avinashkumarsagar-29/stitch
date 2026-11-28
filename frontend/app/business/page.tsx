@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { Lock, MapPin, BarChart3, FolderOpen } from "lucide-react";
 import { showToast } from "../components/Toast";
 import { authFetch, getCurrentUser, getCurrentUserRole } from "../components/profileStorage";
 import { API_URL } from "@/app/config";
@@ -505,7 +506,7 @@ export default function BusinessPage() {
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#c322f4] animate-pulse" />
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#c322f4]">
-              🏢 Stitch For Business & Organizations
+              Stitch For Business & Organizations
             </span>
           </div>
 
@@ -554,7 +555,9 @@ export default function BusinessPage() {
 
               {!isLoggedIn ? (
                 <div className="py-6 text-center space-y-4">
-                  <span className="text-4xl block">🔒</span>
+                  <span className="flex h-12 w-12 mx-auto items-center justify-center rounded-2xl bg-gray-50 border border-gray-100 text-gray-400">
+                    <Lock className="w-5 h-5" />
+                  </span>
                   <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wide">
                     Account Required
                   </h3>
@@ -661,7 +664,7 @@ export default function BusinessPage() {
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                           </svg>
                         ) : (
-                          "📍"
+                          <MapPin className="w-4 h-4" />
                         )}
                       </button>
                     </div>
@@ -846,7 +849,9 @@ export default function BusinessPage() {
 
               {!isLoggedIn ? (
                 <div className="py-20 text-center text-gray-400 space-y-2">
-                  <span className="text-5xl block">📊</span>
+                  <span className="flex h-14 w-14 mx-auto items-center justify-center rounded-2xl bg-gray-50 border border-gray-100 text-gray-400 mb-3">
+                    <BarChart3 className="w-7 h-7" />
+                  </span>
                   <p className="text-xs font-semibold">Dashboard is locked</p>
                   <p className="text-[10px] text-gray-400 max-w-[280px] mx-auto leading-relaxed">
                     Please register or sign in to track active inquiries, inspect price quotes, and manage bulk bookings.
@@ -862,7 +867,9 @@ export default function BusinessPage() {
                 </div>
               ) : orders.length === 0 ? (
                 <div className="py-20 text-center text-gray-400 space-y-2">
-                  <span className="text-5xl block">📂</span>
+                  <span className="flex h-14 w-14 mx-auto items-center justify-center rounded-2xl bg-gray-50 border border-gray-100 text-gray-400 mb-3">
+                    <FolderOpen className="w-7 h-7" />
+                  </span>
                   <p className="text-xs font-semibold">No inquiries found</p>
                   <p className="text-[10px] text-gray-400 max-w-[280px] mx-auto leading-relaxed">
                     {userRole === "tailor"
